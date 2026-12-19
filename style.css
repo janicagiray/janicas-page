@@ -38,13 +38,28 @@ main {
 }
 
 /* The picture, with a border like a painting's frame */
-#picture {
+#frame {
+  position: relative;
   box-sizing: border-box;
   width: 100%;
   max-width: 900px;
   background-color: white;
   border: 8px solid var(--frame);
   box-shadow: 0 4px 16px rgb(46 47 79 / 0.3);
+}
+
+#picture {
+  display: block;
+  width: 100%;
+}
+
+/* Sits exactly on top of the picture, and lets clicks pass through */
+#reveal {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
 }
 
 /* Line the paints up in a row, wrapping if the window is narrow */
@@ -82,7 +97,7 @@ main {
 .region circle {
   fill: white;
   stroke: var(--ink);
-  stroke-width: 1.5;
+  stroke-width: 1;
 }
 
 /* The numbers, centered on their x and y position */
@@ -94,14 +109,19 @@ main {
 }
 
 .region text.small {
-  font-size: 14px;
+  font-size: 13px;
 }
 
-/* The parasol's handle, which isn't painted */
+.region text.tiny {
+  font-size: 10px;
+}
+
+/* Thin details like parasol handles, which aren't painted */
 .line {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 3;
+  stroke-width: 2;
+  pointer-events: none;
 }
 
 /* The paint you're holding gets a dark ring */
@@ -167,4 +187,26 @@ main {
 /* Hide the numbers once the whole painting is done */
 #picture.finished .region text {
   opacity: 0;
+}
+
+/* A finished painting can't be painted again until you start over */
+#picture.finished .region {
+  pointer-events: none;
+}
+
+/* The grand ending: the frame glows gold */
+#frame.glowing {
+  animation: glow 3s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 12px 2px rgb(212 160 23 / 0.4); }
+  to { box-shadow: 0 0 48px 14px rgb(212 160 23 / 0.8); }
+}
+
+/* Keep things still for people who've asked for less motion */
+@media (prefers-reduced-motion: reduce) {
+  #frame.glowing {
+    animation: none;
+  }
 }

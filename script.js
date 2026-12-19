@@ -9,6 +9,10 @@ const colors = [
   { number: 6, name: "Evening navy", paint: "#2e2f4f", text: "white" },
   { number: 7, name: "Parasol red",  paint: "#c9573a", text: "black" },
   { number: 8, name: "Cream",        paint: "#f3e6c8", text: "black" },
+  { number: 9, name: "Warm tan",     paint: "#dba97f", text: "black" },
+  { number: 10, name: "Dusty violet", paint: "#8f83ad", text: "black" },
+  { number: 11, name: "Leaf green",   paint: "#8f9f48", text: "black" },
+  { number: 12, name: "Soft pink",    paint: "#dfb3b8", text: "black" },
 ];
 
 // The paint we're holding. Nothing is picked when the page first loads.
@@ -99,11 +103,112 @@ function updateProgress() {
 
   if (finished) {
     showMessage("You finished the painting! Seurat would be proud.");
+    startEnding();
   }
+}
+
+// ----- The grand ending: the real painting appears, dot by dot -----
+
+const painting = new Image();
+painting.src = "images/la-grande-jatte.jpg";
+
+const frame = document.querySelector("#frame");
+const canvas = document.querySelector("#reveal");
+const context = canvas.getContext("2d");
+const pauseTime = 1000;    // Wait a moment first (1000 = 1 second).
+const dissolveTime = 7000; // Then take this long to dissolve.
+let nextFrame = null;      // The animation step that's coming up next.
+
+function startEnding() {
+  frame.scrollIntoView({ behavior: "smooth", block: "center" });
+
+  const dots = makeDots();
+  let dotsDrawn = 0;
+  let startTime = null;
+
+  // The browser runs this many times a second, and tells us the time.
+  function step(now) {
+    if (!painting.complete) {
+      nextFrame = requestAnimationFrame(step); // Still loading, so try again.
+      return;
+    }
+    if (painting.naturalWidth === 0) {
+      return; // The painting couldn't load, so keep the simple ending.
+    }
+    if (startTime === null) {
+      startTime = now;
+    }
+
+    // Progress goes from 0 to 1. Squaring it starts slow, then speeds up.
+    const progress = (now - startTime - pauseTime) / dissolveTime;
+    const amount = Math.min(Math.max(progress, 0), 1) ** 2;
+    const dotsWanted = Math.floor(dots.length * amount);
+    drawDots(dots.slice(dotsDrawn, dotsWanted));
+    dotsDrawn = dotsWanted;
+
+    if (progress < 1) {
+      nextFrame = requestAnimationFrame(step);
+    } else {
+      finishEnding();
+    }
+  }
+
+  const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (lessMotion) {
+    painting.decode().then(() => {
+      // Check they haven't started over while the painting was loading.
+      if (document.querySelector("#picture.finished")) finishEnding();
+    }, () => {});
+  } else {
+    nextFrame = requestAnimationFrame(step);
+  }
+}
+
+// Make a grid of dots that covers the picture, then shuffle it.
+function makeDots() {
+  const dots = [];
+  for (let x = 6; x < canvas.width; x += 12) {
+    for (let y = 6; y < canvas.height; y += 12) {
+      dots.push({ x, y });
+    }
+  }
+  for (let i = dots.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [dots[i], dots[j]] = [dots[j], dots[i]];
+  }
+  return dots;
+}
+
+// Each dot is a little round window onto the real painting.
+function drawDots(dots) {
+  context.save();
+  context.beginPath();
+  for (const dot of dots) {
+    context.moveTo(dot.x + 8, dot.y);
+    context.arc(dot.x, dot.y, 8, 0, Math.PI * 2);
+  }
+  context.clip();
+  context.drawImage(painting, 0, 0, canvas.width, canvas.height);
+  context.restore();
+}
+
+// Show the whole painting and light up the frame.
+function finishEnding() {
+  context.drawImage(painting, 0, 0, canvas.width, canvas.height);
+  frame.classList.add("glowing");
+  showMessage("A Sunday on La Grande Jatte, by Georges Seurat... and you!");
+}
+
+// Put everything back to how it was before the ending.
+function clearEnding() {
+  cancelAnimationFrame(nextFrame);
+  context.clearRect(0, 0, canvas.width, canvas.height);
+  frame.classList.remove("glowing");
 }
 
 // Wipe the picture clean. Setting a style to "" removes it.
 function startOver() {
+  clearEnding();
   for (const region of document.querySelectorAll(".region")) {
     region.classList.remove("painted");
     region.querySelector("path, circle").style.fill = "";

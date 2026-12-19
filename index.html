@@ -16,137 +16,509 @@
     <!-- The picture, drawn on a grid 900 wide and 600 tall.
          Each "region" is one shape to paint, plus its number.
          Later shapes sit on top of earlier ones, so we go from back to front. -->
-    <svg id="picture" viewBox="0 0 900 600" role="img" aria-label="A riverside park with a couple under a parasol">
-
-      <!-- Background -->
+    <div id="frame">
+    <svg id="picture" viewBox="0 0 900 600" role="img" aria-label="People relaxing in a riverside park, after Seurat">
+      <!-- Sky, river and grass -->
       <g class="region" data-number="1">
-        <path d="M0 0 H900 V150 H0 Z" />
-        <text x="330" y="45">1</text>
+        <path d="M0 0 H900 V125 H0 Z" />
+        <text x="50" y="35">1</text>
       </g>
       <g class="region" data-number="4">
-        <path d="M0 90 Q60 65 120 83 T260 80 T480 90 V130 H0 Z" />
-        <text x="60" y="104">4</text>
+        <path d="M0 85 Q20 78 40 82 V58 Q50 52 58 60 V80 Q75 92 95 84 Q120 82 150 100 V112 H0 Z" />
+        <text class="small" x="116" y="102">4</text>
+      </g>
+      <g class="region" data-number="8">
+        <path d="M0 111 H570 V130 H0 Z" />
+        <text class="small" x="30" y="121">8</text>
       </g>
       <g class="region" data-number="2">
-        <path d="M0 125 H480 L330 210 L0 330 Z" />
-        <text x="60" y="230">2</text>
+        <path d="M0 129 H560 L570 148 Q480 152 400 165 Q310 185 240 228 Q150 245 128 275 Q115 320 75 345 L0 375 Z" />
+        <text x="40" y="225">2</text>
       </g>
       <g class="region" data-number="3">
-        <path d="M480 125 H900 V470 H0 V330 L330 210 Z" />
-        <text x="300" y="310">3</text>
+        <path d="M570 122 H900 V480 H0 V375 L75 345 Q115 320 128 275 Q150 245 240 228 Q310 185 400 165 Q480 152 570 148 Z" />
+        <text x="345" y="330">3</text>
       </g>
       <g class="region" data-number="4">
-        <path d="M0 440 Q200 410 420 440 T900 430 V600 H0 Z" />
-        <text x="400" y="530">4</text>
-      </g>
-
-      <!-- Tree -->
-      <g class="region" data-number="5">
-        <path d="M537 90 H563 L570 255 H530 Z" />
-        <text x="550" y="200">5</text>
+        <path d="M300 297 Q350 264 440 252 V268 Q370 278 310 307 Z" />
+        <text class="tiny" x="350" y="276">4</text>
       </g>
       <g class="region" data-number="4">
-        <path d="M500 0 H900 V150 Q850 185 800 150 Q750 180 700 145 Q640 170 600 125 Q540 140 520 85 Q480 50 500 0 Z" />
-        <text x="720" y="60">4</text>
+        <path d="M625 290 Q700 278 900 280 V302 Q720 306 625 301 Z" />
+        <text class="small" x="872" y="292">4</text>
+      </g>
+      <g class="region" data-number="4">
+        <path d="M0 472 Q130 435 270 412 Q400 385 470 370 Q650 360 900 362 V600 H0 Z" />
+        <text x="330" y="560">4</text>
+      </g>
+      <g class="region" data-number="3">
+        <path d="M0 540 H70 Q40 565 0 588 Z" />
+        <text class="small" x="20" y="555">3</text>
+      </g>
+      <g class="region" data-number="11">
+        <path d="M405 505 Q470 470 560 470 Q620 475 640 495 Q610 525 500 528 Q430 525 405 505 Z" />
+        <text x="500" y="500">11</text>
       </g>
 
-      <!-- Sailboat -->
+      <!-- Boats on the river -->
       <g class="region" data-number="8">
-        <path d="M205 60 V190 H140 Z" />
-        <text x="184" y="165">8</text>
+        <path d="M80 96 Q82 130 98 150 H66 Q72 125 80 96 Z" />
+        <text class="tiny" x="81" y="141">8</text>
       </g>
       <g class="region" data-number="5">
-        <path d="M128 194 H232 L214 218 H146 Z" />
-        <text class="small" x="180" y="206">5</text>
-      </g>
-
-      <!-- Woman and child in the distance -->
-      <g class="region" data-number="2">
-        <path d="M418 262 H442 L458 370 H402 Z" />
-        <text x="430" y="330">2</text>
-      </g>
-      <g class="region" data-number="8">
-        <circle cx="430" cy="250" r="13" />
-        <text class="small" x="430" y="250">8</text>
-      </g>
-      <g class="region" data-number="7">
-        <path d="M380 236 Q430 170 480 236 Z" />
-        <text x="430" y="220">7</text>
-      </g>
-      <g class="region" data-number="8">
-        <path d="M474 316 H492 L506 370 H460 Z" />
-        <text class="small" x="483" y="350">8</text>
-      </g>
-      <g class="region" data-number="7">
-        <circle cx="483" cy="306" r="12" />
-        <text class="small" x="483" y="306">7</text>
-      </g>
-
-      <!-- Man with the top hat -->
-      <g class="region" data-number="2">
-        <path d="M802 415 H872 L868 555 H808 Z" />
-        <text x="840" y="490">2</text>
+        <path d="M320 118 H370 L362 134 H325 Z" />
+        <text class="tiny" x="345" y="126">5</text>
       </g>
       <g class="region" data-number="5">
-        <path d="M814 244 H852 Q874 250 876 420 H798 Q796 250 814 244 Z" />
-        <text x="838" y="330">5</text>
-      </g>
-      <g class="region" data-number="8">
-        <circle cx="833" cy="228" r="20" />
-        <text class="small" x="833" y="232">8</text>
-      </g>
-      <g class="region" data-number="6">
-        <path d="M802 217 V206 H813 V165 H853 V206 H864 V217 Z" />
-        <text x="833" y="190">6</text>
+        <path d="M28 166 L72 163 L66 178 H32 Z" />
+        <text class="tiny" x="50" y="171">5</text>
       </g>
 
-      <!-- Woman with the parasol -->
+      <!-- Trees -->
+      <g class="region" data-number="4">
+        <path d="M300 0 H900 V122 Q870 134 840 122 Q810 134 780 122 Q740 132 700 122 Q670 130 640 120 Q610 128 580 116 Q540 122 500 112 Q470 120 440 112 Q400 118 370 108 Q340 112 310 95 Q290 50 300 0 Z" />
+        <text x="370" y="50">4</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M222 100 H240 Q233 200 241 240 Q235 280 215 310 H200 Q225 260 224 220 Q226 170 222 100 Z" />
+        <text class="tiny" x="231" y="165">9</text>
+      </g>
+      <g class="region" data-number="11">
+        <path d="M118 0 Q108 20 120 32 Q110 50 126 62 Q122 82 140 90 Q142 112 162 114 Q166 138 186 130 Q200 142 214 126 Q232 134 246 118 Q266 124 278 110 Q298 114 306 98 Q328 96 328 76 Q346 66 338 48 Q352 30 345 0 Z" />
+        <text x="200" y="60">11</text>
+      </g>
       <g class="region" data-number="6">
-        <path d="M680 338 H732 Q802 335 806 380 Q790 460 800 560 H662 Q675 440 680 338 Z" />
-        <text x="735" y="450">6</text>
+        <path d="M526 215 Q545 200 551 182 Q562 190 562 218 Q540 221 526 215 Z" />
+        <text class="tiny" x="549" y="209">6</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M515 0 H526 L558 46 L564 0 H574 L570 55 Q572 90 570 120 Q572 180 585 224 H562 Q556 180 552 143 Q520 130 490 90 Q460 55 405 33 L408 26 Q465 48 497 84 Q525 118 555 128 Q558 90 554 62 Z" />
+        <text class="small" x="564" y="165">9</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M723 0 H739 L738 80 H725 Z" />
+        <text class="tiny" x="731" y="35">9</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M749 0 H765 L764 75 H751 Z" />
+        <text class="tiny" x="757" y="35">9</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M817 0 H833 L827 110 L820 195 H805 L813 100 Z" />
+        <text class="tiny" x="825" y="40">9</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M840 0 H855 L854 110 L852 205 H838 L841 100 Z" />
+        <text class="tiny" x="847" y="110">9</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M862 0 H877 Q877 110 886 205 H870 Q863 110 862 0 Z" />
+        <text class="tiny" x="870" y="100">9</text>
+      </g>
+
+      <!-- Woman fishing -->
+      <path class="line" d="M10 276 L82 250" />
+      <g class="region" data-number="7">
+        <path d="M82 256 H100 Q124 280 124 345 Q120 356 79 354 Q80 300 82 256 Z" />
+        <text x="101" y="310">7</text>
       </g>
       <g class="region" data-number="5">
-        <path d="M686 250 H716 Q734 290 733 340 H679 Q668 295 686 250 Z" />
-        <text x="704" y="305">5</text>
+        <path d="M86 211 H97 Q105 230 101 258 H81 L83 232 Z" />
+        <text class="small" x="91" y="236">5</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M74 198 H95 L93 213 H79 Q70 208 74 198 Z" />
+        <text class="tiny" x="84" y="206">9</text>
       </g>
       <g class="region" data-number="8">
-        <circle cx="701" cy="233" r="20" />
-        <text class="small" x="701" y="238">8</text>
-      </g>
-      <g class="region" data-number="6">
-        <path d="M676 224 Q680 190 710 190 Q730 200 726 224 Z" />
-        <text class="small" x="703" y="210">6</text>
-      </g>
-      <path class="line" d="M668 170 L674 322" />
-      <g class="region" data-number="7">
-        <path d="M570 192 Q665 85 765 192 Q665 160 570 192 Z" />
-        <text x="667" y="156">7</text>
+        <path d="M68 200 L75 180 Q84 172 92 180 L99 197 Q84 203 68 200 Z" />
+        <text class="small" x="84" y="190">8</text>
       </g>
 
-      <!-- Woman sitting on the grass -->
+      <!-- Seated woman in red -->
+      <g class="region" data-number="10">
+        <path d="M122 328 Q160 312 187 310 Q182 328 122 338 Z" />
+        <text class="tiny" x="152" y="325">10</text>
+      </g>
       <g class="region" data-number="7">
-        <path d="M140 545 Q155 450 228 450 Q305 455 320 545 Z" />
-        <text x="228" y="505">7</text>
+        <path d="M153 270 H176 Q182 290 184 312 Q160 320 140 320 L150 305 Q146 285 153 270 Z" />
+        <text class="small" x="165" y="297">7</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M152 256 H171 V268 Q161 275 152 268 Z" />
+        <text class="tiny" x="161" y="265">9</text>
+      </g>
+      <g class="region" data-number="5">
+        <path d="M150 240 Q160 232 170 240 L176 257 Q160 262 147 257 Z" />
+        <text class="tiny" x="161" y="249">5</text>
+      </g>
+
+      <!-- Woman with the small parasol -->
+      <g class="region" data-number="10">
+        <path d="M196 189 H207 L217 236 Q205 241 194 237 Z" />
+        <text class="tiny" x="204" y="222">10</text>
+      </g>
+      <g class="region" data-number="12">
+        <path d="M183 190 Q188 174 202 174 Q215 176 219 192 Q200 188 183 190 Z" />
+        <text class="tiny" x="201" y="183">12</text>
+      </g>
+
+      <!-- Nurse and her companion -->
+      <g class="region" data-number="8">
+        <path d="M222 272 Q245 262 270 275 Q280 300 278 325 Q245 335 218 322 Q214 290 222 272 Z" />
+        <text class="tiny" x="226" y="305">8</text>
+      </g>
+      <g class="region" data-number="7">
+        <path d="M238 270 H254 L259 329 H234 Z" />
+        <text class="small" x="246" y="305">7</text>
+      </g>
+      <g class="region" data-number="8">
+        <path d="M235 259 A11 11 0 1 1 257 259 A11 11 0 1 1 235 259 Z" />
+        <text class="small" x="246" y="259">8</text>
+      </g>
+      <g class="region" data-number="6">
+        <path d="M284 238 H298 Q313 255 312 305 Q290 315 276 308 L282 275 Q279 255 284 238 Z" />
+        <text class="small" x="297" y="277">6</text>
+      </g>
+      <g class="region" data-number="7">
+        <path d="M250 238 Q262 218 283 216 Q308 219 317 239 Q283 243 250 238 Z" />
+        <text class="small" x="284" y="229">7</text>
+      </g>
+
+      <!-- Horn player -->
+      <g class="region" data-number="5">
+        <path d="M316 199 H332 L330 230 L335 258 H316 L319 232 Z" />
+        <text class="tiny" x="324" y="217">5</text>
+      </g>
+      <g class="region" data-number="7">
+        <path d="M305 152 H322 L333 185 Q331 199 314 199 L311 175 Z" />
+        <text class="tiny" x="321" y="184">7</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M303 144 A9 9 0 1 1 321 144 A9 9 0 1 1 303 144 Z" />
+        <text class="tiny" x="312" y="144">9</text>
+      </g>
+      <path class="line" d="M318 147 L345 144" />
+
+      <!-- Two soldiers -->
+      <g class="region" data-number="7">
+        <path d="M355 176 H379 L378 207 H357 Z" />
+        <text class="small" x="367" y="192">7</text>
+      </g>
+      <g class="region" data-number="6">
+        <path d="M352 148 L357 135 L363 147 H371 L376 134 L382 148 L383 178 H354 Z" />
+        <text class="small" x="367" y="163">6</text>
+      </g>
+
+      <!-- Couple resting on the grass -->
+      <g class="region" data-number="6">
+        <path d="M344 208 Q342 193 350 193 Q358 194 356 208 L362 236 Q345 243 333 238 Z" />
+        <text class="tiny" x="349" y="227">6</text>
+      </g>
+      <g class="region" data-number="10">
+        <path d="M362 237 Q368 222 380 222 Q386 204 395 211 L396 233 Q380 240 362 237 Z" />
+        <text class="tiny" x="382" y="228">10</text>
+      </g>
+
+      <!-- Woman and child in the center -->
+      <g class="region" data-number="12">
+        <path d="M431 228 H472 Q482 290 483 328 Q455 342 425 332 Q428 280 431 228 Z" />
+        <text x="455" y="285">12</text>
+      </g>
+      <g class="region" data-number="7">
+        <path d="M434 157 H461 Q470 170 469 205 L472 230 H431 L427 205 Q425 170 434 157 Z" />
+        <text x="449" y="195">7</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M438 140 H456 V158 H438 Z" />
+        <text class="small" x="447" y="150">9</text>
+      </g>
+      <g class="region" data-number="10">
+        <path d="M437 108 H457 L460 140 Q447 144 434 140 Z" />
+        <text class="small" x="447" y="127">10</text>
+      </g>
+      <g class="region" data-number="7">
+        <path d="M396 120 Q412 92 448 85 Q480 83 495 102 Q440 100 396 120 Z" />
+        <text class="small" x="448" y="95">7</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M402 318 H418 L416 347 H406 Z" />
+        <text class="tiny" x="410" y="331">9</text>
+      </g>
+      <g class="region" data-number="8">
+        <path d="M396 262 H421 Q419 290 428 318 Q410 323 391 318 Q396 290 396 262 Z" />
+        <text x="408" y="295">8</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M399 249 H417 V264 H399 Z" />
+        <text class="tiny" x="408" y="258">9</text>
       </g>
       <g class="region" data-number="2">
-        <path d="M212 392 H245 L258 458 H200 Z" />
-        <text x="229" y="430">2</text>
-      </g>
-      <g class="region" data-number="8">
-        <circle cx="228" cy="376" r="20" />
-        <text class="small" x="228" y="382">8</text>
-      </g>
-      <g class="region" data-number="6">
-        <path d="M196 368 Q228 325 260 368 Z" />
-        <text class="small" x="228" y="358">6</text>
+        <path d="M389 249 Q392 234 409 234 Q425 236 427 249 Q408 253 389 249 Z" />
+        <text class="tiny" x="408" y="243">2</text>
       </g>
 
-      <!-- Dog -->
+      <!-- People farther back -->
       <g class="region" data-number="6">
-        <path d="M500 560 V508 L478 498 L498 478 L520 482 L530 500 H590 L612 474 L606 512 V560 H592 V530 H516 V560 Z" />
-        <text class="small" x="560" y="515">6</text>
+        <path d="M493 192 Q491 181 498 181 Q505 183 503 192 L511 218 Q497 226 488 222 Z" />
+        <text class="tiny" x="499" y="211">6</text>
+      </g>
+      <g class="region" data-number="8">
+        <path d="M468 215 A12 12 0 1 1 492 215 A12 12 0 1 1 468 215 Z" />
+        <text class="small" x="480" y="215">8</text>
+      </g>
+      <g class="region" data-number="12">
+        <path d="M586 138 Q584 124 593 124 Q601 126 599 138 L602 205 Q590 209 580 205 Z" />
+        <text class="tiny" x="591" y="180">12</text>
+      </g>
+      <g class="region" data-number="6">
+        <path d="M602 157 H619 L617 206 H603 Z" />
+        <text class="tiny" x="610" y="185">6</text>
+      </g>
+      <g class="region" data-number="8">
+        <path d="M601 136 Q612 133 620 142 L619 159 H602 Z" />
+        <text class="tiny" x="610" y="147">8</text>
+      </g>
+      <g class="region" data-number="6">
+        <path d="M602 136 V120 H616 V136 Z" />
+        <text class="tiny" x="609" y="127">6</text>
+      </g>
+      <path class="line" d="M638 228 L634 244 M648 228 L643 247" />
+      <g class="region" data-number="7">
+        <path d="M636 182 H650 L658 226 Q642 233 629 228 Z" />
+        <text class="tiny" x="643" y="213">7</text>
+      </g>
+      <g class="region" data-number="8">
+        <path d="M634 174 A9 9 0 1 1 652 174 A9 9 0 1 1 634 174 Z" />
+        <text class="tiny" x="643" y="174">8</text>
+      </g>
+      <g class="region" data-number="5">
+        <path d="M658 130 Q656 119 663 119 Q670 120 668 130 L670 170 H657 Z" />
+        <text class="tiny" x="663" y="148">5</text>
+      </g>
+      <g class="region" data-number="8">
+        <path d="M675 134 H685 L688 171 H672 Z" />
+        <text class="tiny" x="680" y="156">8</text>
+      </g>
+      <g class="region" data-number="10">
+        <path d="M671 136 Q671 121 680 121 Q689 121 689 136 Z" />
+        <text class="tiny" x="680" y="130">10</text>
+      </g>
+
+      <!-- Two friends under the blue parasol -->
+      <g class="region" data-number="10">
+        <path d="M440 380 Q480 362 525 360 Q565 362 571 378 Q560 388 500 388 Q460 386 440 380 Z" />
+        <text class="small" x="480" y="377">10</text>
+      </g>
+      <g class="region" data-number="5">
+        <path d="M520 297 H538 Q548 320 544 360 Q530 372 512 362 Q520 330 514 318 Z" />
+        <text x="531" y="335">5</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M513 281 H540 L538 299 H519 Q511 292 513 281 Z" />
+        <text class="tiny" x="526" y="291">9</text>
+      </g>
+      <g class="region" data-number="7">
+        <path d="M504 272 L510 256 Q525 250 537 258 L545 281 Q525 287 504 281 Z" />
+        <text class="small" x="532" y="270">7</text>
+      </g>
+      <path class="line" d="M519 246 L513 345" />
+      <g class="region" data-number="6">
+        <path d="M476 249 Q490 226 518 224 Q550 228 570 256 Q540 244 518 248 Q498 244 476 249 Z" />
+        <text class="small" x="520" y="236">6</text>
+      </g>
+      <g class="region" data-number="12">
+        <path d="M555 372 Q580 358 622 360 Q632 370 624 383 H575 Z" />
+        <text class="small" x="580" y="371">12</text>
+      </g>
+      <g class="region" data-number="6">
+        <path d="M590 297 Q606 295 616 312 Q617 340 614 362 H570 Q580 350 592 345 Q580 325 590 297 Z" />
+        <text x="603" y="335">6</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M567 324 L580 325 L588 341 L581 349 Q567 342 567 324 Z" />
+        <text class="tiny" x="577" y="336">9</text>
+      </g>
+      <g class="region" data-number="11">
+        <path d="M560 316 A10 10 0 1 1 580 316 A10 10 0 1 1 560 316 Z" />
+        <text class="small" x="570" y="316">11</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M571 279 Q588 276 593 292 L588 300 H580 Q569 292 571 279 Z" />
+        <text class="small" x="581" y="288">9</text>
+      </g>
+      <g class="region" data-number="5">
+        <path d="M570 280 Q572 261 588 261 Q604 265 602 290 L610 301 L605 309 L594 296 Q590 278 570 280 Z" />
+        <text class="tiny" x="590" y="271">5</text>
+      </g>
+      <g class="region" data-number="8">
+        <path d="M592 386 A14 14 0 1 1 620 386 A14 14 0 1 1 592 386 Z" />
+        <text class="small" x="606" y="386">8</text>
+      </g>
+
+      <!-- Friends on the right -->
+      <g class="region" data-number="10">
+        <path d="M790 284 Q832 262 850 260 Q870 262 886 273 Q860 286 790 284 Z" />
+        <text class="tiny" x="860" y="273">10</text>
+      </g>
+      <g class="region" data-number="2">
+        <path d="M800 220 Q820 213 828 232 L832 270 Q815 284 795 278 Q805 250 800 220 Z" />
+        <text class="small" x="814" y="252">2</text>
+      </g>
+      <g class="region" data-number="7">
+        <path d="M796 208 A11 11 0 1 1 818 208 A11 11 0 1 1 796 208 Z" />
+        <text class="small" x="807" y="208">7</text>
+      </g>
+      <g class="region" data-number="6">
+        <path d="M831 214 H846 Q857 235 854 262 Q840 272 830 262 Z" />
+        <text class="small" x="842" y="242">6</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M825 198 H845 V216 H830 Z" />
+        <text class="tiny" x="836" y="208">9</text>
+      </g>
+      <g class="region" data-number="8">
+        <path d="M809 197 Q820 183 838 184 L850 197 Q830 203 809 197 Z" />
+        <text class="tiny" x="830" y="193">8</text>
+      </g>
+      <g class="region" data-number="7">
+        <path d="M838 355 L900 308 V352 Z" />
+        <text class="small" x="880" y="338">7</text>
+      </g>
+      <g class="region" data-number="7">
+        <path d="M872 248 L900 192 V238 Z" />
+        <text class="tiny" x="892" y="224">7</text>
+      </g>
+
+      <!-- Man in the top hat, sitting -->
+      <g class="region" data-number="6">
+        <path d="M195 360 L217 350 Q244 366 244 405 L240 450 H198 L172 425 Q150 445 125 451 H100 Q130 440 150 408 L157 398 Q185 385 195 360 Z" />
+        <text x="212" y="382">6</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M138 393 H158 V408 H138 Z" />
+        <text class="tiny" x="153" y="401">9</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M188 338 H217 V352 L205 361 H193 L188 350 Z" />
+        <text class="small" x="202" y="349">9</text>
+      </g>
+      <g class="region" data-number="6">
+        <path d="M182 338 L188 334 V313 H217 V334 L222 338 Q203 343 182 338 Z" />
+        <text class="small" x="203" y="326">6</text>
+      </g>
+      <path class="line" d="M138 430 L161 345 Q165 336 166 347" />
+
+      <!-- Woman sewing -->
+      <g class="region" data-number="6">
+        <path d="M288 378 L308 368 Q326 382 326 405 L323 430 Q346 436 347 455 Q345 475 320 476 L270 478 L272 462 L286 440 Q278 400 288 378 Z" />
+        <text x="305" y="420">6</text>
+      </g>
+      <g class="region" data-number="8">
+        <path d="M262 432 L286 430 V448 L272 468 L262 455 Z" />
+        <text class="small" x="274" y="445">8</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M274 361 Q292 360 307 350 L309 367 L296 376 L285 378 Q275 374 274 361 Z" />
+        <text class="tiny" x="292" y="367">9</text>
+      </g>
+      <g class="region" data-number="10">
+        <path d="M259 360 Q262 342 275 336 Q285 322 300 324 Q314 328 312 346 Q300 362 275 364 Q262 364 259 360 Z" />
+        <text x="288" y="346">10</text>
+      </g>
+
+      <!-- Man lying on the grass -->
+      <g class="region" data-number="10">
+        <path d="M0 540 L10 520 Q45 500 55 462 Q75 445 95 455 L145 492 Q150 515 178 537 H0 Z" />
+        <text x="100" y="490">10</text>
+      </g>
+      <g class="region" data-number="8">
+        <path d="M10 511 L88 504 Q60 520 45 528 L10 536 Z" />
+        <text class="small" x="45" y="517">8</text>
+      </g>
+      <g class="region" data-number="7">
+        <path d="M140 492 Q185 470 242 450 Q234 480 246 518 Q215 532 172 528 Q145 510 140 492 Z" />
+        <text x="190" y="500">7</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M242 450 Q262 446 268 470 L271 534 H180 Q165 532 172 523 L240 516 Q230 480 242 450 Z" />
+        <text x="256" y="490">9</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M215 423 L240 425 L252 432 V449 L228 456 L217 447 Z" />
+        <text class="small" x="234" y="441">9</text>
+      </g>
+      <g class="region" data-number="6">
+        <path d="M204 426 Q210 402 235 400 Q260 402 265 422 L263 445 L252 446 L246 428 Q225 424 204 426 Z" />
+        <text class="small" x="238" y="414">6</text>
+      </g>
+      <path class="line" d="M168 468 L218 449" />
+
+      <!-- The animals -->
+      <g class="region" data-number="6">
+        <path d="M343 498 Q340 485 352 468 Q362 435 378 420 Q400 408 424 410 Q435 392 452 388 L478 398 Q445 394 428 416 Q426 440 432 460 L428 490 L420 488 L421 464 L410 452 Q416 475 408 488 L400 486 Q406 470 402 455 L386 470 L384 508 H375 L374 478 L366 505 L345 506 Z" />
+        <text x="385" y="440">6</text>
+      </g>
+      <g class="region" data-number="5">
+        <path d="M562 512 L565 500 L580 500 L588 512 Q605 510 618 516 Q615 505 626 507 Q632 515 622 526 L638 555 L632 560 L615 542 L585 534 L560 532 L578 526 L574 520 Z" />
+        <text class="small" x="602" y="523">5</text>
+      </g>
+      <g class="region" data-number="5">
+        <path d="M632 485 Q640 472 650 482 Q670 465 690 470 Q700 490 692 510 L696 528 L684 536 L682 512 L672 505 L665 512 L660 535 L650 530 L655 510 L645 497 Z" />
+        <text class="small" x="676" y="487">5</text>
+      </g>
+
+      <!-- The couple on the right -->
+      <g class="region" data-number="2">
+        <path d="M697 160 L725 158 L716 270 L710 380 H662 L655 350 Q662 270 668 240 L684 190 Z" />
+        <text x="682" y="300">2</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M690 112 H706 V152 H697 L690 130 Z" />
+        <text class="tiny" x="697" y="136">9</text>
+      </g>
+      <g class="region" data-number="6">
+        <path d="M684 114 L692 110 V78 H733 V110 L740 114 Z" />
+        <text class="small" x="712" y="86">6</text>
+      </g>
+      <path class="line" d="M784 116 L746 152" />
+      <g class="region" data-number="6">
+        <path d="M725 69 Q750 62 780 72 Q822 95 828 140 Q829 160 820 176 Q815 150 782 115 Q750 75 725 69 Z" />
+        <text x="792" y="98">6</text>
+      </g>
+      <g class="region" data-number="10">
+        <path d="M710 270 H754 Q790 270 815 300 Q830 340 836 410 Q848 450 842 485 L860 503 Q820 530 700 525 L696 500 L702 480 Q700 380 710 270 Z" />
+        <text x="785" y="400">10</text>
+      </g>
+      <g class="region" data-number="6">
+        <path d="M700 479 Q770 486 842 484 L848 499 Q770 504 697 498 Z" />
+        <text class="tiny" x="775" y="493">6</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M728 268 H753 Q753 320 739 345 L735 366 Q722 370 720 352 L728 330 Z" />
+        <text class="small" x="738" y="312">9</text>
+      </g>
+      <g class="region" data-number="6">
+        <path d="M720 170 L746 158 Q766 170 763 215 Q762 260 754 272 H710 Q706 240 696 215 Q700 190 720 170 Z" />
+        <text x="732" y="220">6</text>
+      </g>
+      <g class="region" data-number="9">
+        <path d="M704 124 Q720 126 737 132 L742 140 L744 158 L722 171 L708 160 L704 145 Z" />
+        <text x="722" y="148">9</text>
+      </g>
+      <g class="region" data-number="6">
+        <path d="M697 122 Q700 96 718 93 Q742 90 748 108 L751 120 L758 124 L753 130 Q740 128 734 134 Q718 128 697 122 Z" />
+        <text class="tiny" x="738" y="116">6</text>
+      </g>
+      <g class="region" data-number="12">
+        <path d="M704 106 A10 10 0 1 1 724 106 A10 10 0 1 1 704 106 Z" />
+        <text class="small" x="714" y="106">12</text>
       </g>
     </svg>
+
+      <!-- A see-through layer on top. The real painting appears here at the end. -->
+      <canvas id="reveal" width="1800" height="1200"></canvas>
+    </div>
 
     <!-- script.js changes this text as you paint. -->
     <p id="message" role="status">Pick a paint, then click a shape with the same number.</p>
