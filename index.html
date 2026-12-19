@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Paint by Numbers: La Grande Jatte</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Paint by Numbers</h1>
+    <p>After Georges Seurat, <cite>A Sunday on La Grande Jatte</cite></p>
+  </header>
+
+  <main>
+    <!-- The picture, drawn on a grid 900 wide and 600 tall.
+         Each "region" is one shape to paint, plus its number.
+         Later shapes sit on top of earlier ones, so we go from back to front. -->
+    <svg id="picture" viewBox="0 0 900 600" role="img" aria-label="A riverside park with a couple under a parasol">
+
+      <!-- Background -->
+      <g class="region" data-number="1">
+        <path d="M0 0 H900 V150 H0 Z" />
+        <text x="330" y="45">1</text>
+      </g>
+      <g class="region" data-number="4">
+        <path d="M0 90 Q60 65 120 83 T260 80 T480 90 V130 H0 Z" />
+        <text x="60" y="104">4</text>
+      </g>
+      <g class="region" data-number="2">
+        <path d="M0 125 H480 L330 210 L0 330 Z" />
+        <text x="60" y="230">2</text>
+      </g>
+      <g class="region" data-number="3">
+        <path d="M480 125 H900 V470 H0 V330 L330 210 Z" />
+        <text x="300" y="310">3</text>
+      </g>
+      <g class="region" data-number="4">
+        <path d="M0 440 Q200 410 420 440 T900 430 V600 H0 Z" />
+        <text x="400" y="530">4</text>
+      </g>
+
+      <!-- Tree -->
+      <g class="region" data-number="5">
+        <path d="M537 90 H563 L570 255 H530 Z" />
+        <text x="550" y="200">5</text>
+      </g>
+      <g class="region" data-number="4">
+        <path d="M500 0 H900 V150 Q850 185 800 150 Q750 180 700 145 Q640 170 600 125 Q540 140 520 85 Q480 50 500 0 Z" />
+        <text x="720" y="60">4</text>
+      </g>
+
+      <!-- Sailboat -->
+      <g class="region" data-number="8">
+        <path d="M205 60 V190 H140 Z" />
+        <text x="184" y="165">8</text>
+      </g>
+      <g class="region" data-number="5">
+        <path d="M128 194 H232 L214 218 H146 Z" />
+        <text class="small" x="180" y="206">5</text>
+      </g>
+
+      <!-- Woman and child in the distance -->
+      <g class="region" data-number="2">
+        <path d="M418 262 H442 L458 370 H402 Z" />
+        <text x="430" y="330">2</text>
+      </g>
+      <g class="region" data-number="8">
+        <circle cx="430" cy="250" r="13" />
+        <text class="small" x="430" y="250">8</text>
+      </g>
+      <g class="region" data-number="7">
+        <path d="M380 236 Q430 170 480 236 Z" />
+        <text x="430" y="220">7</text>
+      </g>
+      <g class="region" data-number="8">
+        <path d="M474 316 H492 L506 370 H460 Z" />
+        <text class="small" x="483" y="350">8</text>
+      </g>
+      <g class="region" data-number="7">
+        <circle cx="483" cy="306" r="12" />
+        <text class="small" x="483" y="306">7</text>
+      </g>
+
+      <!-- Man with the top hat -->
+      <g class="region" data-number="2">
+        <path d="M802 415 H872 L868 555 H808 Z" />
+        <text x="840" y="490">2</text>
+      </g>
+      <g class="region" data-number="5">
+        <path d="M814 244 H852 Q874 250 876 420 H798 Q796 250 814 244 Z" />
+        <text x="838" y="330">5</text>
+      </g>
+      <g class="region" data-number="8">
+        <circle cx="833" cy="228" r="20" />
+        <text class="small" x="833" y="232">8</text>
+      </g>
+      <g class="region" data-number="6">
+        <path d="M802 217 V206 H813 V165 H853 V206 H864 V217 Z" />
+        <text x="833" y="190">6</text>
+      </g>
+
+      <!-- Woman with the parasol -->
+      <g class="region" data-number="6">
+        <path d="M680 338 H732 Q802 335 806 380 Q790 460 800 560 H662 Q675 440 680 338 Z" />
+        <text x="735" y="450">6</text>
+      </g>
+      <g class="region" data-number="5">
+        <path d="M686 250 H716 Q734 290 733 340 H679 Q668 295 686 250 Z" />
+        <text x="704" y="305">5</text>
+      </g>
+      <g class="region" data-number="8">
+        <circle cx="701" cy="233" r="20" />
+        <text class="small" x="701" y="238">8</text>
+      </g>
+      <g class="region" data-number="6">
+        <path d="M676 224 Q680 190 710 190 Q730 200 726 224 Z" />
+        <text class="small" x="703" y="210">6</text>
+      </g>
+      <path class="line" d="M668 170 L674 322" />
+      <g class="region" data-number="7">
+        <path d="M570 192 Q665 85 765 192 Q665 160 570 192 Z" />
+        <text x="667" y="156">7</text>
+      </g>
+
+      <!-- Woman sitting on the grass -->
+      <g class="region" data-number="7">
+        <path d="M140 545 Q155 450 228 450 Q305 455 320 545 Z" />
+        <text x="228" y="505">7</text>
+      </g>
+      <g class="region" data-number="2">
+        <path d="M212 392 H245 L258 458 H200 Z" />
+        <text x="229" y="430">2</text>
+      </g>
+      <g class="region" data-number="8">
+        <circle cx="228" cy="376" r="20" />
+        <text class="small" x="228" y="382">8</text>
+      </g>
+      <g class="region" data-number="6">
+        <path d="M196 368 Q228 325 260 368 Z" />
+        <text class="small" x="228" y="358">6</text>
+      </g>
+
+      <!-- Dog -->
+      <g class="region" data-number="6">
+        <path d="M500 560 V508 L478 498 L498 478 L520 482 L530 500 H590 L612 474 L606 512 V560 H592 V530 H516 V560 Z" />
+        <text class="small" x="560" y="515">6</text>
+      </g>
+    </svg>
+
+    <!-- script.js changes this text as you paint. -->
+    <p id="message" role="status">Pick a paint, then click a shape with the same number.</p>
+
+    <!-- Empty on purpose: script.js adds one button per color. -->
+    <div id="palette" role="group" aria-label="Color palette"></div>
+
+    <div id="controls">
+      <p id="progress"></p>
+      <button type="button" id="reset">Start over</button>
+    </div>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

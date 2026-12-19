@@ -1,0 +1,170 @@
+/* Colors we reuse. Change one here and it changes everywhere. */
+:root {
+  --wall: linen;
+  --ink: #2e2f4f;
+  --frame: burlywood;
+}
+
+/* The whole page */
+body {
+  margin: 0;
+  padding: 24px;
+  background-color: var(--wall);
+  color: var(--ink);
+  font-family: Georgia, serif;
+}
+
+/* Title */
+header {
+  text-align: center;
+  margin-bottom: 24px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 40px;
+}
+
+header p {
+  margin: 8px 0 0;
+}
+
+/* Stack the picture and palette in a centered column */
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+/* The picture, with a border like a painting's frame */
+#picture {
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 900px;
+  background-color: white;
+  border: 8px solid var(--frame);
+  box-shadow: 0 4px 16px rgb(46 47 79 / 0.3);
+}
+
+/* Line the paints up in a row, wrapping if the window is narrow */
+#palette {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* Each paint is a round blob */
+#palette button {
+  width: 56px;
+  height: 56px;
+  border: 3px solid var(--frame);
+  border-radius: 50%;
+  font-family: inherit;
+  font-size: 20px;
+  cursor: pointer;
+}
+
+/* Grow a little when the mouse is over a paint */
+#palette button:hover {
+  transform: scale(1.15);
+}
+
+/* A clear outline for people using the keyboard */
+#palette button:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Unpainted shapes: white with a thin outline */
+.region path,
+.region circle {
+  fill: white;
+  stroke: var(--ink);
+  stroke-width: 1.5;
+}
+
+/* The numbers, centered on their x and y position */
+.region text {
+  fill: var(--ink);
+  font-size: 20px;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+
+.region text.small {
+  font-size: 14px;
+}
+
+/* The parasol's handle, which isn't painted */
+.line {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+/* The paint you're holding gets a dark ring */
+#palette button[aria-pressed="true"] {
+  border-color: var(--ink);
+  transform: scale(1.15);
+}
+
+/* Show a pointing hand over shapes you can paint */
+.region {
+  cursor: pointer;
+}
+
+/* The note under the picture */
+#message {
+  margin: 0;
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-size: 20px;
+  text-align: center;
+}
+
+/* Shake a shape when the paint is wrong */
+.region.wrong {
+  animation: shake 0.3s;
+}
+
+@keyframes shake {
+  25% { transform: translateX(-6px); }
+  75% { transform: translateX(6px); }
+}
+
+/* Error notes: white on red, so they stand out */
+#message.error {
+  background-color: #a8321c;
+  color: white;
+  font-weight: bold;
+}
+
+/* The counter and the "Start over" button, side by side */
+#controls {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+#progress {
+  margin: 0;
+  font-size: 18px;
+}
+
+#reset {
+  padding: 10px 18px;
+  background-color: var(--ink);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+/* Hide the numbers once the whole painting is done */
+#picture.finished .region text {
+  opacity: 0;
+}
