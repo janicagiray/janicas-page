@@ -18,6 +18,9 @@ const colors = [
 // The paint we're holding. Nothing is picked when the page first loads.
 let selectedColor = null;
 
+// How many times we've used the wrong paint.
+let mistakes = 0;
+
 // Find the empty palette box in index.html.
 const palette = document.querySelector("#palette");
 
@@ -64,6 +67,7 @@ function paintRegion(region) {
   if (selectedColor.number !== neededNumber) {
     showMessage(`Hoy tanga! Mali! Dapat ${neededNumber}.`, true);
     region.classList.add("wrong");
+    setMistakes(mistakes + 1);
     return;
   }
 
@@ -72,6 +76,22 @@ function paintRegion(region) {
   region.classList.add("painted");
   showMessage(`${selectedColor.name}: a perfect match!`);
   updateProgress();
+}
+
+// Change the mistake count, and show it on the page.
+function setMistakes(count) {
+  mistakes = count;
+  const number = document.querySelector("#mistake-count");
+  number.textContent = mistakes;
+
+  // Make the number jump when it goes up, unless they've asked for less motion.
+  const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (mistakes > 0 && !lessMotion) {
+    number.animate(
+      [{ transform: "scale(1.5)" }, { transform: "scale(1)" }],
+      { duration: 350, easing: "ease-out" }
+    );
+  }
 }
 
 // Show a short note under the picture. Errors turn red and pop.
@@ -98,7 +118,8 @@ function updateProgress() {
   const painted = document.querySelectorAll(".region.painted").length;
   const finished = painted === total;
 
-  document.querySelector("#progress").textContent = `${painted} of ${total} painted`;
+  document.querySelector("#painted-count").textContent = painted;
+  document.querySelector("#total-count").textContent = `/${total}`;
   document.querySelector("#picture").classList.toggle("finished", finished);
 
   if (finished) {
@@ -214,11 +235,12 @@ function startOver() {
     region.querySelector("path, circle").style.fill = "";
     region.querySelector("text").style.fill = "";
   }
+  setMistakes(0);
   showMessage("A fresh canvas! Pick a paint to begin.");
   updateProgress();
 }
 
 document.querySelector("#reset").addEventListener("click", startOver);
 
-// Show "0 of 28 painted" when the page first loads.
+// Show how many shapes there are when the page first loads.
 updateProgress();

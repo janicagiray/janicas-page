@@ -1,51 +1,96 @@
-/* Colors we reuse. Change one here and it changes everywhere. */
+/* Load the Wix Madefor Text font from our fonts folder */
+@font-face {
+  font-family: "Wix Madefor Text";
+  src: url("fonts/wix-madefor-text.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Playfair Display, for the title and the big numbers */
+@font-face {
+  font-family: "Playfair Display";
+  src: url("fonts/playfair-display.woff2") format("woff2");
+  font-weight: 400 700;
+  font-display: swap;
+}
+
+/* Colors and fonts we reuse. Change one here and it changes everywhere. */
 :root {
-  --wall: linen;
-  --ink: #2e2f4f;
-  --frame: burlywood;
+  --wall: white;
+  --ink: #1a1a1a;
+  --quiet: #595959;
+  --red: #d6001c;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "Wix Madefor Text", "Helvetica Neue", Arial, sans-serif;
 }
 
 /* The whole page */
 body {
+  /* Center everything between the top and bottom of the window */
+  display: grid;
+  align-content: center;
+  justify-content: center;
+  gap: 20px;
+  box-sizing: border-box;
+  min-height: 100vh;
   margin: 0;
-  padding: 24px;
+  /* A little less at the top, because the title has its own space above it */
+  padding: 32px 32px 40px;
   background-color: var(--wall);
   color: var(--ink);
-  font-family: Georgia, serif;
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.45;
 }
 
-/* Title */
+/* The title, big and to the left, with a thin line under it */
 header {
-  text-align: center;
-  margin-bottom: 24px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--ink);
 }
 
 h1 {
   margin: 0;
-  font-size: 40px;
+  color: var(--red);
+  font-family: var(--serif);
+  font-size: 42px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
 }
 
-header p {
-  margin: 8px 0 0;
-}
-
-/* Stack the picture and palette in a centered column */
+/* Two columns: the picture on the left, the label and paints on the right */
 main {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 24px;
+  display: grid;
+  grid-template-columns: auto 228px;
+  gap: 36px;
 }
 
-/* The picture, with a border like a painting's frame */
+/* The picture, inside a simple gold frame with beading */
 #frame {
   position: relative;
   box-sizing: border-box;
-  width: 100%;
-  max-width: 900px;
+  /* --room is the biggest size that fits in the window, after leaving
+     space for the title, the panel on the right and the margins.
+     On big screens we go halfway between that and 900px. */
+  --room: max(300px, min(100vw - 328px, (100vh - 151px) * 932 / 632));
+  --width: min(var(--room), (var(--room) + 900px) / 2);
+  width: var(--width);
+  /* An invisible border saves space for the frame image. The picture is
+     900 wide and the frame adds 16 on each side, which makes 932. */
+  border: calc(var(--width) * 16 / 932) solid transparent;
   background-color: white;
-  border: 8px solid var(--frame);
-  box-shadow: 0 4px 16px rgb(46 47 79 / 0.3);
+  background-clip: padding-box;
+  box-shadow: 0 6px 18px rgb(40 25 5 / 0.35);
+}
+
+/* The frame image sits on top, and lets clicks pass through */
+#frame::after {
+  content: "";
+  position: absolute;
+  inset: calc(var(--width) * -16 / 932);
+  background: url("images/frame.webp") center / 100% 100%;
+  pointer-events: none;
 }
 
 #picture {
@@ -62,21 +107,56 @@ main {
   pointer-events: none;
 }
 
-/* Line the paints up in a row, wrapping if the window is narrow */
-#palette {
+/* The panel on the right: label, message, paints and counters */
+#side {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: 12px;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+/* The wall label */
+#label p {
+  margin: 0;
+  color: var(--quiet);
+}
+
+#label .artwork {
+  margin-bottom: 8px;
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 22px;
+  line-height: 1.25;
+  font-variant-numeric: lining-nums;
+}
+
+/* Keep the title upright, because the italic J looks like an F */
+#label cite {
+  font-style: normal;
+}
+
+#label .artist {
+  color: var(--ink);
+  font-weight: 700;
+}
+
+/* The paints, four in each row */
+#palette {
+  display: grid;
+  grid-template-columns: repeat(4, 48px);
+  justify-content: space-between;
+  gap: 12px 0;
 }
 
 /* Each paint is a round blob */
 #palette button {
-  width: 56px;
-  height: 56px;
-  border: 3px solid var(--frame);
+  width: 48px;
+  height: 48px;
+  border: none;
   border-radius: 50%;
-  font-family: inherit;
+  /* A thin edge and a soft shadow, so pale paints show up on white */
+  box-shadow: 0 0 1px rgb(0 0 0 / 0.5), 0 3px 8px rgb(0 0 0 / 0.25);
+  font-family: var(--sans);
   font-size: 20px;
   cursor: pointer;
 }
@@ -98,11 +178,13 @@ main {
   fill: white;
   stroke: var(--ink);
   stroke-width: 1;
+  stroke-linejoin: round;
 }
 
 /* The numbers, centered on their x and y position */
 .region text {
   fill: var(--ink);
+  font-family: var(--sans);
   font-size: 20px;
   text-anchor: middle;
   dominant-baseline: central;
@@ -120,14 +202,15 @@ main {
 .line {
   fill: none;
   stroke: var(--ink);
-  stroke-width: 2;
+  stroke-width: 1.5;
+  stroke-linecap: round;
   pointer-events: none;
 }
 
-/* The paint you're holding gets a dark ring */
+/* The paint you're holding gets a dark ring, with a white gap inside it */
 #palette button[aria-pressed="true"] {
-  border-color: var(--ink);
-  transform: scale(1.15);
+  box-shadow: 0 0 0 3px white, 0 0 0 5px var(--ink);
+  transform: scale(1.05);
 }
 
 /* Show a pointing hand over shapes you can paint */
@@ -135,13 +218,16 @@ main {
   cursor: pointer;
 }
 
-/* The note under the picture */
+/* The note above the paints. The fixed height stops the paints
+   from moving when the message gets longer or shorter. */
 #message {
   margin: 0;
-  padding: 10px 20px;
-  border-radius: 8px;
-  font-size: 20px;
-  text-align: center;
+  display: grid;
+  align-items: center;
+  min-height: 48px;
+  padding-left: 12px;
+  border-left: 3px solid var(--ink);
+  transform-origin: left;
 }
 
 /* Shake a shape when the paint is wrong */
@@ -154,34 +240,81 @@ main {
   75% { transform: translateX(6px); }
 }
 
-/* Error notes: white on red, so they stand out */
+/* Error notes turn red, to match the Tanga Counter */
 #message.error {
-  background-color: #a8321c;
-  color: white;
-  font-weight: bold;
+  border-color: var(--red);
+  color: var(--red);
+  font-weight: 700;
 }
 
-/* The counter and the "Start over" button, side by side */
+/* The counters, set out like a museum label with thin lines */
 #controls {
+  border-top: 1px solid var(--ink);
+}
+
+#mistakes,
+#progress {
   display: flex;
   align-items: center;
-  gap: 20px;
+  justify-content: space-between;
+  margin: 0;
+  padding: 8px 0 10px;
+  border-bottom: 1px solid var(--ink);
+}
+
+#mistakes {
+  color: var(--red);
+  font-size: 16px;
+  font-weight: 700;
 }
 
 #progress {
-  margin: 0;
+  font-size: 14px;
+}
+
+/* The numbers. The last line makes all the digits the same size. */
+#mistake-count,
+#progress span {
+  font-family: var(--serif);
+  font-weight: 400;
+  line-height: 1;
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+#mistake-count {
+  font-size: 51px;
+}
+
+#progress span {
+  font-size: 28px;
+}
+
+#total-count {
   font-size: 18px;
 }
 
 #reset {
-  padding: 10px 18px;
-  background-color: var(--ink);
+  width: 100%;
+  margin-top: 14px;
+  padding: 10px 14px;
+  background-color: var(--red);
   color: white;
   border: none;
   border-radius: 8px;
   font-family: inherit;
-  font-size: 16px;
+  font-size: 14px;
+  font-weight: 700;
   cursor: pointer;
+}
+
+/* A darker red when the mouse is over it */
+#reset:hover {
+  background-color: #a80016;
+}
+
+#reset:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
 }
 
 /* Hide the numbers once the whole painting is done */
@@ -208,5 +341,42 @@ main {
 @media (prefers-reduced-motion: reduce) {
   #frame.glowing {
     animation: none;
+  }
+}
+
+/* On narrow screens, like phones, put the paints under the picture */
+@media (max-width: 700px) {
+  body {
+    padding: 16px;
+    justify-content: stretch;
+    gap: 16px;
+  }
+
+  h1 {
+    font-size: 34px;
+  }
+
+  main {
+    grid-template-columns: 100%;
+    gap: 16px;
+  }
+
+  #frame {
+    /* The whole window, minus the space at the sides */
+    --width: calc(100vw - 32px);
+  }
+
+  /* Keep the paints close to the picture, and the label at the end */
+  #label {
+    order: 1;
+  }
+
+  #palette {
+    grid-template-columns: repeat(6, 44px);
+  }
+
+  #palette button {
+    width: 44px;
+    height: 44px;
   }
 }
