@@ -65,7 +65,7 @@ function paintRegion(region) {
   const neededNumber = Number(region.dataset.number);
 
   if (selectedColor.number !== neededNumber) {
-    showMessage(`Hoy tanga! Mali! Dapat ${neededNumber}.`, true);
+    showMessage(`Hoy, tanga! Mali! Dapat ${neededNumber}.`, true);
     region.classList.add("wrong");
     setMistakes(mistakes + 1);
     return;
