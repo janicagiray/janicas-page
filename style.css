@@ -319,6 +319,20 @@ main {
   stroke-linejoin: round;
 }
 
+/* Ink writing inside a shape. It's hidden until the shape is painted. */
+.region .writing {
+  fill: #17305e;
+  fill-rule: evenodd;
+  stroke: none;
+  opacity: 0;
+  transition: opacity 0.6s;
+  pointer-events: none;
+}
+
+.region.painted .writing {
+  opacity: 1;
+}
+
 /* The numbers, centered on their x and y position */
 .region text {
   fill: var(--ink);
@@ -345,7 +359,7 @@ main {
   pointer-events: none;
 }
 
-/* Even thinner details, like the ink lines on the Great Wave's foam */
+/* Even thinner details, like the inside line of the Great Wave's title box */
 .line.fine {
   stroke-width: 0.8;
 }
