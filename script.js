@@ -5,6 +5,7 @@ const paintings = {
   // These paints are loosely based on the colors in Seurat's painting.
   "la-grande-jatte": {
     image: "images/la-grande-jatte.jpg",
+    ending: "dots", // See endings.js.
     finishedMessage: "You finished the painting! Seurat would be proud.",
     endingMessage: "A Sunday on La Grande Jatte, by Georges Seurat... and you!",
     colors: [
@@ -25,6 +26,7 @@ const paintings = {
   // These are a little brighter than the colors in Henri's painting.
   "snow-in-new-york": {
     image: "images/snow-in-new-york.jpg",
+    ending: "dots", // See endings.js.
     finishedMessage: "You finished the painting! Henri would be proud.",
     endingMessage: "Snow in New York, by Robert Henri... and you!",
     colors: [
@@ -45,6 +47,7 @@ const paintings = {
   // These are based on the inks in Hokusai's print.
   "great-wave": {
     image: "images/great-wave.jpg",
+    ending: "dots", // See endings.js.
     finishedMessage: "You finished the picture! Hokusai would be proud.",
     endingMessage: "The Great Wave, by Katsushika Hokusai... and you!",
     colors: [
@@ -65,6 +68,7 @@ const paintings = {
   // These are based on the colors in Van Gogh's painting.
   "starry-night": {
     image: "images/starry-night.jpg",
+    ending: "brushstrokes", // See endings.js.
     finishedMessage: "You finished the painting! Van Gogh would be proud.",
     endingMessage: "The Starry Night, by Vincent van Gogh... and you!",
     colors: [
@@ -209,7 +213,7 @@ function updateProgress() {
   return finished;
 }
 
-// ----- The grand ending: the real painting appears, dot by dot -----
+// ----- The grand ending: the real painting appears -----
 
 const painting = new Image();
 painting.src = currentPainting.image;
@@ -217,15 +221,14 @@ painting.src = currentPainting.image;
 const frame = document.querySelector("#frame");
 const canvas = document.querySelector("#reveal");
 const context = canvas.getContext("2d");
-const pauseTime = 1000;    // Wait a moment first (1000 = 1 second).
-const dissolveTime = 7000; // Then take this long to dissolve.
-let nextFrame = null;      // The animation step that's coming up next.
+const pauseTime = 1000;  // Wait a moment first (1000 = 1 second).
+const revealTime = 7000; // Then take this long to show the painting.
+let nextFrame = null;    // The animation step that's coming up next.
 
 function startEnding() {
   frame.scrollIntoView({ behavior: "smooth", block: "center" });
 
-  const dots = makeDots();
-  let dotsDrawn = 0;
+  let draw = null;
   let startTime = null;
 
   // The browser runs this many times a second, and tells us the time.
@@ -239,14 +242,13 @@ function startEnding() {
     }
     if (startTime === null) {
       startTime = now;
+      draw = endings[currentPainting.ending](); // Get this painting's ending ready.
     }
 
-    // Progress goes from 0 to 1. Squaring it starts slow, then speeds up.
-    const progress = (now - startTime - pauseTime) / dissolveTime;
-    const amount = Math.min(Math.max(progress, 0), 1) ** 2;
-    const dotsWanted = Math.floor(dots.length * amount);
-    drawDots(dots.slice(dotsDrawn, dotsWanted));
-    dotsDrawn = dotsWanted;
+    // Progress goes from 0 to 1, once the pause is over.
+    const timePassed = now - startTime - pauseTime;
+    const progress = Math.min(timePassed / revealTime, 1);
+    if (progress > 0) draw(progress);
 
     if (progress < 1) {
       nextFrame = requestAnimationFrame(step);
@@ -263,7 +265,7 @@ function startEnding() {
   }
 }
 
-// Show the finished painting right away, without the dots.
+// Show the finished painting right away, without the animation.
 function skipToEnding() {
   painting.decode().then(() => {
     // Check they haven't started over while the painting was loading.
@@ -271,36 +273,9 @@ function skipToEnding() {
   }, () => {});
 }
 
-// Make a grid of dots that covers the picture, then shuffle it.
-function makeDots() {
-  const dots = [];
-  for (let x = 6; x < canvas.width; x += 12) {
-    for (let y = 6; y < canvas.height; y += 12) {
-      dots.push({ x, y });
-    }
-  }
-  for (let i = dots.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
-    [dots[i], dots[j]] = [dots[j], dots[i]];
-  }
-  return dots;
-}
-
-// Each dot is a little round window onto the real painting.
-function drawDots(dots) {
-  context.save();
-  context.beginPath();
-  for (const dot of dots) {
-    context.moveTo(dot.x + 8, dot.y);
-    context.arc(dot.x, dot.y, 8, 0, Math.PI * 2);
-  }
-  context.clip();
-  context.drawImage(painting, 0, 0, canvas.width, canvas.height);
-  context.restore();
-}
-
 // Show the whole painting and light up the frame.
 function finishEnding() {
+  context.clearRect(0, 0, canvas.width, canvas.height);
   context.drawImage(painting, 0, 0, canvas.width, canvas.height);
   frame.classList.add("glowing");
   showMessage(currentPainting.endingMessage);
