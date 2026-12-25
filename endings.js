@@ -7,6 +7,7 @@
 const endings = {
   dots: makeDotsEnding,
   brushstrokes: makeBrushstrokesEnding,
+  inks: makeInksEnding,
 };
 
 // A random number between two others.
@@ -51,6 +52,117 @@ function makeDotsEnding() {
     drawPaintingInside();
     dotsDrawn = dotsWanted;
   };
+}
+
+// ----- The Great Wave: printed one ink at a time -----
+
+// Woodblock prints were made with a separate carved block for each color.
+// These pictures are the real print, split up into its different inks.
+const inkLayers = [];
+if (document.body.dataset.painting === "great-wave") {
+  for (const name of ["lines", "pale-blue", "deep-blue", "sky"]) {
+    const layer = new Image();
+    layer.src = `images/great-wave-${name}.webp`;
+    inkLayers.push(layer);
+  }
+}
+
+function makeInksEnding() {
+  // The printer rubs the back of the paper with a round pad called a baren.
+  // This is its path: back and forth, in four rows from top to bottom.
+  const rubs = [];
+  for (let row = 0; row < 4; row++) {
+    for (let step = 0; step <= 40; step++) {
+      const across = row % 2 === 0 ? step / 40 : 1 - step / 40;
+      rubs.push({ x: across * canvas.width, y: (row + 0.5) * canvas.height / 4 });
+    }
+  }
+  const rubSize = 230;
+  const paperStrength = 0.65; // 0 is see-through, and 1 hides our painting.
+  const paperTime = 0.08;                             // First, a thin sheet of paper.
+  const inkTime = (0.9 - paperTime) / inkLayers.length; // Then each ink gets a turn.
+
+  function drawLayer(layer) {
+    // If a layer couldn't load, skip it. The whole print still appears at the end.
+    if (!layer.complete || layer.naturalWidth === 0) return;
+    context.drawImage(layer, 0, 0, canvas.width, canvas.height);
+  }
+
+  return function draw(progress) {
+    context.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Thin paper fades in over our painting, so we can still see it underneath.
+    context.globalAlpha = Math.min(progress / paperTime, 1) * paperStrength;
+    context.fillStyle = "#f7f0e0";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.globalAlpha = 1;
+
+    inkLayers.forEach((layer, index) => {
+      const amount = (progress - paperTime - index * inkTime) / inkTime;
+      if (amount <= 0) return; // Not this ink's turn yet.
+      if (amount >= 1) {
+        drawLayer(layer); // This ink is finished.
+        return;
+      }
+
+      // The ink shows up wherever the baren has rubbed so far.
+      const rubbed = rubs.slice(0, Math.ceil(rubs.length * amount));
+      context.save();
+      context.beginPath();
+      for (const rub of rubbed) {
+        context.moveTo(rub.x + rubSize, rub.y);
+        context.arc(rub.x, rub.y, rubSize, 0, Math.PI * 2);
+      }
+      context.clip();
+      drawLayer(layer);
+      context.restore();
+      drawBaren(rubbed[rubbed.length - 1]);
+    });
+
+    // Last of all, the whole print fades in, with the texture of its real paper.
+    if (progress > 0.9) {
+      context.globalAlpha = (progress - 0.9) / 0.1;
+      context.drawImage(painting, 0, 0, canvas.width, canvas.height);
+      context.globalAlpha = 1;
+    }
+  };
+}
+
+// A baren is a flat pad wrapped in bamboo leaf, with a twisted handle.
+function drawBaren(place) {
+  context.save();
+  context.translate(place.x, place.y);
+  context.shadowColor = "rgb(60 40 10 / 0.45)";
+  context.shadowBlur = 24;
+  context.shadowOffsetY = 10;
+  context.fillStyle = "#d9b87a";
+  context.beginPath();
+  context.arc(0, 0, 105, 0, Math.PI * 2);
+  context.fill();
+
+  // The folds in the leaf.
+  context.shadowColor = "transparent";
+  context.strokeStyle = "rgb(140 100 45 / 0.45)";
+  context.lineWidth = 3;
+  for (let y = -80; y <= 80; y += 20) {
+    const halfWidth = Math.sqrt(100 ** 2 - y ** 2);
+    context.beginPath();
+    context.moveTo(-halfWidth, y);
+    context.lineTo(halfWidth, y);
+    context.stroke();
+  }
+
+  // The handle across the middle.
+  context.lineCap = "round";
+  for (const [color, width] of [["#8a6330", 36], ["#c79d58", 26]]) {
+    context.strokeStyle = color;
+    context.lineWidth = width;
+    context.beginPath();
+    context.moveTo(-82, 0);
+    context.lineTo(82, 0);
+    context.stroke();
+  }
+  context.restore();
 }
 
 // ----- The Starry Night: it paints itself, stroke by stroke -----

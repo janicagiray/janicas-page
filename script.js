@@ -47,7 +47,8 @@ const paintings = {
   // These are based on the inks in Hokusai's print.
   "great-wave": {
     image: "images/great-wave.jpg",
-    ending: "dots", // See endings.js.
+    ending: "inks", // See endings.js.
+    revealTime: 13000, // Slower than the others, so we can enjoy each ink.
     finishedMessage: "You finished the picture! Hokusai would be proud.",
     endingMessage: "The Great Wave, by Katsushika Hokusai... and you!",
     colors: [
@@ -222,7 +223,8 @@ const frame = document.querySelector("#frame");
 const canvas = document.querySelector("#reveal");
 const context = canvas.getContext("2d");
 const pauseTime = 1000;  // Wait a moment first (1000 = 1 second).
-const revealTime = 7000; // Then take this long to show the painting.
+// Then take this long to show the painting: 7 seconds, unless it has its own time.
+const revealTime = currentPainting.revealTime ?? 7000;
 let nextFrame = null;    // The animation step that's coming up next.
 
 function startEnding() {
