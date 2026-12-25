@@ -162,6 +162,35 @@ function paintRegion(region) {
   }
 }
 
+// ----- Easter egg: a secret code that finishes the painting -----
+
+// Click these paints in this order, with no other clicks in between.
+const secretCode = "6-4-9-4";
+let lastClicks = [];
+
+document.addEventListener("click", (event) => {
+  // Remember the last four clicks. Anything that isn't a paint counts as "other".
+  const button = event.target.closest("#palette button");
+  lastClicks.push(button ? button.textContent : "other");
+  lastClicks = lastClicks.slice(-4);
+
+  const alreadyFinished = document.querySelector("#picture.finished");
+  if (lastClicks.join("-") === secretCode && !alreadyFinished) {
+    finishPainting();
+  }
+});
+
+// Paint every shape that's left, then start the grand ending.
+function finishPainting() {
+  for (const region of document.querySelectorAll(".region:not(.painted)")) {
+    fillRegion(region);
+  }
+  saveProgress();
+  updateProgress();
+  showMessage(currentPainting.finishedMessage);
+  startEnding();
+}
+
 // Color a shape in with the paint that matches its number.
 function fillRegion(region) {
   const color = colors.find((color) => color.number === Number(region.dataset.number));
