@@ -1,19 +1,52 @@
-// Our paints, loosely based on the colors in Seurat's painting.
-// "text" is the color of the number, chosen so it's readable on the paint.
-const colors = [
-  { number: 1, name: "Pale sky",     paint: "#dfe6d8", text: "black" },
-  { number: 2, name: "River blue",   paint: "#8fb0c4", text: "black" },
-  { number: 3, name: "Sunlit grass", paint: "#c9c65a", text: "black" },
-  { number: 4, name: "Shaded grass", paint: "#4f6b3a", text: "white" },
-  { number: 5, name: "Tree trunk",   paint: "#6b4a3a", text: "white" },
-  { number: 6, name: "Evening navy", paint: "#2e2f4f", text: "white" },
-  { number: 7, name: "Parasol red",  paint: "#c9573a", text: "black" },
-  { number: 8, name: "Cream",        paint: "#f3e6c8", text: "black" },
-  { number: 9, name: "Warm tan",     paint: "#dba97f", text: "black" },
-  { number: 10, name: "Dusty violet", paint: "#8f83ad", text: "black" },
-  { number: 11, name: "Leaf green",   paint: "#8f9f48", text: "black" },
-  { number: 12, name: "Soft pink",    paint: "#dfb3b8", text: "black" },
-];
+// Everything that's different about each painting. The shapes themselves
+// are in each painting's own page: index.html and snow-in-new-york.html.
+// For each paint, "text" is the color of its number, chosen so it's readable.
+const paintings = {
+  // These paints are loosely based on the colors in Seurat's painting.
+  "la-grande-jatte": {
+    image: "images/la-grande-jatte.jpg",
+    finishedMessage: "You finished the painting! Seurat would be proud.",
+    endingMessage: "A Sunday on La Grande Jatte, by Georges Seurat... and you!",
+    colors: [
+      { number: 1, name: "Pale sky",     paint: "#dfe6d8", text: "black" },
+      { number: 2, name: "River blue",   paint: "#8fb0c4", text: "black" },
+      { number: 3, name: "Sunlit grass", paint: "#c9c65a", text: "black" },
+      { number: 4, name: "Shaded grass", paint: "#4f6b3a", text: "white" },
+      { number: 5, name: "Tree trunk",   paint: "#6b4a3a", text: "white" },
+      { number: 6, name: "Evening navy", paint: "#2e2f4f", text: "white" },
+      { number: 7, name: "Parasol red",  paint: "#c9573a", text: "black" },
+      { number: 8, name: "Cream",        paint: "#f3e6c8", text: "black" },
+      { number: 9, name: "Warm tan",     paint: "#dba97f", text: "black" },
+      { number: 10, name: "Dusty violet", paint: "#8f83ad", text: "black" },
+      { number: 11, name: "Leaf green",   paint: "#8f9f48", text: "black" },
+      { number: 12, name: "Soft pink",    paint: "#dfb3b8", text: "black" },
+    ],
+  },
+  // These are a little brighter than the colors in Henri's painting.
+  "snow-in-new-york": {
+    image: "images/snow-in-new-york.jpg",
+    finishedMessage: "You finished the painting! Henri would be proud.",
+    endingMessage: "Snow in New York, by Robert Henri... and you!",
+    colors: [
+      { number: 1, name: "Winter sky",  paint: "#dcd6b0", text: "black" },
+      { number: 2, name: "Fresh snow",  paint: "#f4f0e2", text: "black" },
+      { number: 3, name: "Gray slush",  paint: "#bbb5a2", text: "black" },
+      { number: 4, name: "Misty blue",  paint: "#8fa3a6", text: "black" },
+      { number: 5, name: "Stone",       paint: "#8d8268", text: "black" },
+      { number: 6, name: "Brownstone",  paint: "#7a5238", text: "white" },
+      { number: 7, name: "Dark brown",  paint: "#4a3529", text: "white" },
+      { number: 8, name: "Old brick",   paint: "#7d2f27", text: "white" },
+      { number: 9, name: "Coat black",  paint: "#25272e", text: "white" },
+      { number: 10, name: "Scarf red",   paint: "#c0332f", text: "white" },
+      { number: 11, name: "Lamplight",   paint: "#e0a63a", text: "black" },
+      { number: 12, name: "Chestnut",    paint: "#a65f35", text: "white" },
+    ],
+  },
+};
+
+// Each page says which painting it shows, in <body data-painting="...">.
+const currentPainting = paintings[document.body.dataset.painting];
+const colors = currentPainting.colors;
 
 // The paint we're holding. Nothing is picked when the page first loads.
 let selectedColor = null;
@@ -21,7 +54,7 @@ let selectedColor = null;
 // How many times we've used the wrong paint.
 let mistakes = 0;
 
-// Find the empty palette box in index.html.
+// Find the empty palette box in the page.
 const palette = document.querySelector("#palette");
 
 // For each color, make a button and put it in the palette.
@@ -68,25 +101,37 @@ function paintRegion(region) {
     showMessage(`Hoy, tanga! Mali! Dapat ${neededNumber}.`, true);
     region.classList.add("wrong");
     setMistakes(mistakes + 1);
+    saveProgress();
     return;
   }
 
-  region.querySelector("path, circle").style.fill = selectedColor.paint;
-  region.querySelector("text").style.fill = selectedColor.text;
-  region.classList.add("painted");
+  fillRegion(region);
   showMessage(`${selectedColor.name}: a perfect match!`);
-  updateProgress();
+  saveProgress();
+
+  const finished = updateProgress();
+  if (finished) {
+    showMessage(currentPainting.finishedMessage);
+    startEnding();
+  }
+}
+
+// Color a shape in with the paint that matches its number.
+function fillRegion(region) {
+  const color = colors.find((color) => color.number === Number(region.dataset.number));
+  region.querySelector("path, circle").style.fill = color.paint;
+  region.classList.add("painted");
 }
 
 // Change the mistake count, and show it on the page.
-function setMistakes(count) {
+function setMistakes(count, jump = true) {
   mistakes = count;
   const number = document.querySelector("#mistake-count");
   number.textContent = mistakes;
 
   // Make the number jump when it goes up, unless they've asked for less motion.
   const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  if (mistakes > 0 && !lessMotion) {
+  if (jump && mistakes > 0 && !lessMotion) {
     number.animate(
       [{ transform: "scale(1.5)" }, { transform: "scale(1)" }],
       { duration: 350, easing: "ease-out" }
@@ -112,7 +157,7 @@ function showMessage(text, isError = false) {
   }
 }
 
-// Count the painted shapes, and celebrate when they're all done.
+// Count the painted shapes, and tell us if they're all done.
 function updateProgress() {
   const total = document.querySelectorAll(".region").length;
   const painted = document.querySelectorAll(".region.painted").length;
@@ -121,17 +166,13 @@ function updateProgress() {
   document.querySelector("#painted-count").textContent = painted;
   document.querySelector("#total-count").textContent = `/${total}`;
   document.querySelector("#picture").classList.toggle("finished", finished);
-
-  if (finished) {
-    showMessage("You finished the painting! Seurat would be proud.");
-    startEnding();
-  }
+  return finished;
 }
 
 // ----- The grand ending: the real painting appears, dot by dot -----
 
 const painting = new Image();
-painting.src = "images/la-grande-jatte.jpg";
+painting.src = currentPainting.image;
 
 const frame = document.querySelector("#frame");
 const canvas = document.querySelector("#reveal");
@@ -176,13 +217,18 @@ function startEnding() {
 
   const lessMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
   if (lessMotion) {
-    painting.decode().then(() => {
-      // Check they haven't started over while the painting was loading.
-      if (document.querySelector("#picture.finished")) finishEnding();
-    }, () => {});
+    skipToEnding();
   } else {
     nextFrame = requestAnimationFrame(step);
   }
+}
+
+// Show the finished painting right away, without the dots.
+function skipToEnding() {
+  painting.decode().then(() => {
+    // Check they haven't started over while the painting was loading.
+    if (document.querySelector("#picture.finished")) finishEnding();
+  }, () => {});
 }
 
 // Make a grid of dots that covers the picture, then shuffle it.
@@ -217,7 +263,7 @@ function drawDots(dots) {
 function finishEnding() {
   context.drawImage(painting, 0, 0, canvas.width, canvas.height);
   frame.classList.add("glowing");
-  showMessage("A Sunday on La Grande Jatte, by Georges Seurat... and you!");
+  showMessage(currentPainting.endingMessage);
 }
 
 // Put everything back to how it was before the ending.
@@ -233,14 +279,60 @@ function startOver() {
   for (const region of document.querySelectorAll(".region")) {
     region.classList.remove("painted");
     region.querySelector("path, circle").style.fill = "";
-    region.querySelector("text").style.fill = "";
   }
   setMistakes(0);
   showMessage("A fresh canvas! Pick a paint to begin.");
   updateProgress();
+  saveProgress();
 }
 
 document.querySelector("#reset").addEventListener("click", startOver);
 
-// Show how many shapes there are when the page first loads.
-updateProgress();
+// ----- Saving: the browser remembers each painting's progress -----
+
+// Each painting is saved under its own name, so they don't mix.
+const saveName = `paint-by-numbers: ${document.body.dataset.painting}`;
+
+// Save which shapes are painted (by their place in the list) and the mistakes.
+function saveProgress() {
+  const regions = [...document.querySelectorAll(".region")];
+  const painted = [];
+  regions.forEach((region, index) => {
+    if (region.classList.contains("painted")) painted.push(index);
+  });
+  try {
+    const progress = { total: regions.length, painted, mistakes };
+    localStorage.setItem(saveName, JSON.stringify(progress));
+  } catch {
+    // Some browsers block saving. You can still paint without it.
+  }
+}
+
+// Put back what we saved last time, if there is anything.
+function loadProgress() {
+  let saved = null;
+  try {
+    saved = JSON.parse(localStorage.getItem(saveName));
+  } catch {
+    // We couldn't read it, so start with a blank picture.
+  }
+
+  const regions = document.querySelectorAll(".region");
+  // If the picture's shapes have changed since then, the old save won't fit.
+  if (saved === null || saved.total !== regions.length) return;
+
+  for (const index of saved.painted) {
+    fillRegion(regions[index]);
+  }
+  setMistakes(saved.mistakes, false);
+  if (saved.painted.length > 0) {
+    showMessage("Welcome back! Pick a paint to keep going.");
+  }
+}
+
+// When the page first loads, pick up where we left off.
+loadProgress();
+const alreadyFinished = updateProgress();
+if (alreadyFinished) {
+  skipToEnding();
+}
