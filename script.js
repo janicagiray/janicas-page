@@ -1,5 +1,5 @@
 // Everything that's different about each painting. The shapes themselves
-// are in each painting's own page: index.html and snow-in-new-york.html.
+// are in each painting's own page, like index.html and great-wave.html.
 // For each paint, "text" is the color of its number, chosen so it's readable.
 const paintings = {
   // These paints are loosely based on the colors in Seurat's painting.
@@ -40,6 +40,46 @@ const paintings = {
       { number: 10, name: "Scarf red",   paint: "#c0332f", text: "white" },
       { number: 11, name: "Lamplight",   paint: "#e0a63a", text: "black" },
       { number: 12, name: "Chestnut",    paint: "#a65f35", text: "white" },
+    ],
+  },
+  // These are based on the inks in Hokusai's print.
+  "great-wave": {
+    image: "images/great-wave.jpg",
+    finishedMessage: "You finished the picture! Hokusai would be proud.",
+    endingMessage: "The Great Wave, by Katsushika Hokusai... and you!",
+    colors: [
+      { number: 1, name: "Sand sky",      paint: "#ecd6a8", text: "black" },
+      { number: 2, name: "Cloud cream",   paint: "#f3e8d2", text: "black" },
+      { number: 3, name: "Storm gray",    paint: "#96918c", text: "black" },
+      { number: 4, name: "Foam white",    paint: "#fbf8ec", text: "black" },
+      { number: 5, name: "Pale sea",      paint: "#b4d6d9", text: "black" },
+      { number: 6, name: "Ocean blue",    paint: "#2f689f", text: "white" },
+      { number: 7, name: "Deep indigo",   paint: "#17305e", text: "white" },
+      { number: 8, name: "Rosy cheeks",   paint: "#efb5a0", text: "black" },
+      { number: 9, name: "Straw",         paint: "#d6b26a", text: "black" },
+      { number: 10, name: "Dawn pink",     paint: "#ead0c0", text: "black" },
+      { number: 11, name: "Boat orange",   paint: "#e0935f", text: "black" },
+      { number: 12, name: "Dark thatch",   paint: "#6f5a4a", text: "white" },
+    ],
+  },
+  // These are based on the colors in Van Gogh's painting.
+  "starry-night": {
+    image: "images/starry-night.jpg",
+    finishedMessage: "You finished the painting! Van Gogh would be proud.",
+    endingMessage: "The Starry Night, by Vincent van Gogh... and you!",
+    colors: [
+      { number: 1, name: "Night blue",    paint: "#2a4794", text: "white" },
+      { number: 2, name: "Sky blue",      paint: "#5f8bc9", text: "black" },
+      { number: 3, name: "Pale blue",     paint: "#aac8e2", text: "black" },
+      { number: 4, name: "Deep navy",     paint: "#1a2244", text: "white" },
+      { number: 5, name: "Moon gold",     paint: "#e8b828", text: "black" },
+      { number: 6, name: "Star glow",     paint: "#e6e48c", text: "black" },
+      { number: 7, name: "Cypress green", paint: "#24402f", text: "white" },
+      { number: 8, name: "Bark brown",    paint: "#74452b", text: "white" },
+      { number: 9, name: "Misty green",   paint: "#a5c9b0", text: "black" },
+      { number: 10, name: "Hill violet",   paint: "#5760ad", text: "white" },
+      { number: 11, name: "Olive",         paint: "#8f9842", text: "black" },
+      { number: 12, name: "Moonlight",     paint: "#f4f0da", text: "black" },
     ],
   },
 };
