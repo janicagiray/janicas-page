@@ -26,7 +26,8 @@ const paintings = {
   // These are a little brighter than the colors in Henri's painting.
   "snow-in-new-york": {
     image: "images/snow-in-new-york.jpg",
-    ending: "dots", // See endings.js.
+    ending: "snowfall", // See endings.js.
+    revealTime: 9000, // A little longer, so the snow has time to settle.
     finishedMessage: "You finished the painting! Henri would be proud.",
     endingMessage: "Snow in New York, by Robert Henri... and you!",
     colors: [

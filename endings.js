@@ -8,6 +8,7 @@ const endings = {
   dots: makeDotsEnding,
   brushstrokes: makeBrushstrokesEnding,
   inks: makeInksEnding,
+  snowfall: makeSnowfallEnding,
 };
 
 // A random number between two others.
@@ -52,6 +53,124 @@ function makeDotsEnding() {
     drawPaintingInside();
     dotsDrawn = dotsWanted;
   };
+}
+
+// ----- Snow in New York: the snow settles, from the street to the sky -----
+
+function makeSnowfallEnding() {
+  // Each flake that lands leaves a soft patch on this small hidden canvas.
+  // The real painting shows through wherever there are patches.
+  const patches = document.createElement("canvas");
+  patches.width = canvas.width / 4;
+  patches.height = canvas.height / 4;
+  const patchContext = patches.getContext("2d");
+
+  // Another hidden canvas, for cutting the painting to the shape of the patches.
+  const cutout = document.createElement("canvas");
+  cutout.width = canvas.width / 2;
+  cutout.height = canvas.height / 2;
+  const cutoutContext = cutout.getContext("2d");
+
+  const spot = makeSoftSpot();
+
+  // These flakes land. The lower the place, the sooner its flake gets there.
+  const flakes = [];
+  for (let i = 0; i < 950; i++) {
+    const y = randomBetween(-20, canvas.height + 20);
+    const height = Math.max(1 - y / canvas.height, 0); // 0 is the street, 1 is the sky.
+    flakes.push({
+      x: randomBetween(-20, canvas.width + 20),
+      y,
+      landsAt: 0.24 + 0.54 * height ** 0.85 + randomBetween(-0.03, 0.08),
+      fallTime: randomBetween(0.2, 0.28),
+      size: randomBetween(14, 40),
+      patchSize: randomBetween(60, 120),
+      sway: randomBetween(15, 50),
+      swayStart: randomBetween(0, 6),
+    });
+  }
+  flakes.sort((a, b) => a.landsAt - b.landsAt);
+
+  // These flakes just drift past. Bigger ones look closer, so they fall faster.
+  const driftingFlakes = [];
+  for (let i = 0; i < 170; i++) {
+    const size = randomBetween(8, 34);
+    driftingFlakes.push({
+      x: randomBetween(0, canvas.width),
+      y: randomBetween(0, canvas.height + 100),
+      size,
+      speed: 2600 + size * 110,
+      sway: randomBetween(20, 60),
+      swayStart: randomBetween(0, 6),
+    });
+  }
+
+  function drawFlake(x, y, size, strength) {
+    context.globalAlpha = strength;
+    context.drawImage(spot, x - size / 2, y - size / 2, size, size);
+  }
+
+  let landed = 0;
+  return function draw(progress) {
+    context.clearRect(0, 0, canvas.width, canvas.height);
+
+    // Add a patch for every flake that has landed since last time.
+    patchContext.globalAlpha = 0.75;
+    while (landed < flakes.length && flakes[landed].landsAt <= progress) {
+      const { x, y, patchSize } = flakes[landed];
+      patchContext.drawImage(spot, x / 4 - patchSize / 2, y / 4 - patchSize / 2, patchSize, patchSize);
+      landed++;
+    }
+
+    // Draw the painting, then keep only the parts where there are patches.
+    cutoutContext.globalCompositeOperation = "copy";
+    cutoutContext.drawImage(painting, 0, 0, cutout.width, cutout.height);
+    cutoutContext.globalCompositeOperation = "destination-in";
+    cutoutContext.drawImage(patches, 0, 0, cutout.width, cutout.height);
+    context.drawImage(cutout, 0, 0, canvas.width, canvas.height);
+
+    // Near the end, fade in the whole painting to fill any gaps.
+    context.globalAlpha = howFar(progress, 0.82, 0.93);
+    context.drawImage(painting, 0, 0, canvas.width, canvas.height);
+
+    for (const flake of flakes) {
+      const timeLeft = flake.landsAt - progress;
+      if (timeLeft > flake.fallTime || timeLeft < -0.04) continue; // Not in the air.
+      const left = Math.max(timeLeft / flake.fallTime, 0); // 1 at the top, 0 when it lands.
+      const x = flake.x + Math.sin(timeLeft * 45 + flake.swayStart) * flake.sway * left;
+      const y = flake.y - (flake.y + 60) * left;
+      const melting = howFar(timeLeft, -0.04, 0); // It melts just after landing.
+      drawFlake(x, y, flake.size, 0.95 * melting);
+    }
+
+    // The drifting snow starts gently, and stops just before the frame glows.
+    const strength = 0.85 * howFar(progress, 0, 0.12) * (1 - howFar(progress, 0.9, 1));
+    for (const flake of driftingFlakes) {
+      const x = flake.x + Math.sin(progress * 25 + flake.swayStart) * flake.sway;
+      const y = (flake.y + progress * flake.speed) % (canvas.height + 100) - 50;
+      drawFlake(x, y, flake.size, strength);
+    }
+    context.globalAlpha = 1;
+  };
+}
+
+// How far a value has got from start to end: 0 is not yet, 1 is all the way.
+function howFar(value, start, end) {
+  return Math.min(Math.max((value - start) / (end - start), 0), 1);
+}
+
+// A white spot with a blurry edge, for snowflakes and the patches they leave.
+function makeSoftSpot() {
+  const spot = document.createElement("canvas");
+  spot.width = 128;
+  spot.height = 128;
+  const spotContext = spot.getContext("2d");
+  const blur = spotContext.createRadialGradient(64, 64, 20, 64, 64, 64);
+  blur.addColorStop(0, "rgb(255 255 255 / 1)");
+  blur.addColorStop(1, "rgb(255 255 255 / 0)");
+  spotContext.fillStyle = blur;
+  spotContext.fillRect(0, 0, 128, 128);
+  return spot;
 }
 
 // ----- The Great Wave: printed one ink at a time -----
