@@ -239,6 +239,77 @@ main {
   outline-offset: 3px;
 }
 
+/* The paints and the replay button sit in the same spot, one on top of the
+   other. Only one shows at a time, and they fade when they swap. */
+#paints {
+  display: grid;
+}
+
+#palette,
+#again {
+  grid-area: 1 / 1;
+  transition: opacity 0.6s, visibility 0.6s;
+}
+
+#again {
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+}
+
+#again,
+#paints.ended #palette {
+  opacity: 0;
+  visibility: hidden;
+}
+
+#paints.ended #again {
+  opacity: 1;
+  visibility: visible;
+}
+
+#again p {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: 20px;
+}
+
+/* A big round button, like one last blob of paint */
+#replay {
+  display: grid;
+  place-items: center;
+  box-sizing: border-box;
+  width: 88px;
+  height: 88px;
+  padding: 0;
+  background-color: white;
+  color: var(--red);
+  border: 2px solid var(--red);
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+#replay:hover {
+  background-color: #fdecee;
+  transform: scale(1.08);
+}
+
+#replay:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* The curly arrow */
+#replay svg {
+  width: 38px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
 /* Unpainted shapes: white with a thin outline */
 .region path,
 .region circle {
@@ -414,6 +485,17 @@ main {
   #frame.glowing {
     animation: none;
   }
+
+  /* The ending doesn't move for them, so there's nothing to replay.
+     Keep showing the paints instead. */
+  #again {
+    display: none;
+  }
+
+  #paints.ended #palette {
+    opacity: 1;
+    visibility: visible;
+  }
 }
 
 /* On narrow screens, like phones, put the paints under the picture */
@@ -458,5 +540,19 @@ main {
   #palette button {
     width: 44px;
     height: 44px;
+  }
+
+  /* A smaller replay button, to match the shorter rows of paints */
+  #again {
+    gap: 6px;
+  }
+
+  #replay {
+    width: 64px;
+    height: 64px;
+  }
+
+  #replay svg {
+    width: 28px;
   }
 }

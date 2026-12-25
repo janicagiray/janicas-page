@@ -612,8 +612,19 @@
       <!-- script.js changes this text as you paint. -->
       <p id="message" role="status">Pick a paint, then click a shape with the same number.</p>
 
-      <!-- Empty on purpose: script.js adds one button per color. -->
-      <div id="palette" role="group" aria-label="Color palette"></div>
+      <!-- The paints and the replay button share the same spot -->
+      <div id="paints">
+        <!-- Empty on purpose: script.js adds one button per color. -->
+        <div id="palette" role="group" aria-label="Color palette"></div>
+
+        <!-- This takes the place of the paints after the grand ending. -->
+        <div id="again">
+          <button type="button" id="replay" aria-labelledby="replay-words">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 0 2.3-5.2M7.6 2.8v4.4H12"/></svg>
+          </button>
+          <p id="replay-words">Watch it again</p>
+        </div>
+      </div>
 
       <div id="controls">
         <p id="mistakes">Tanga Counter: <strong id="mistake-count">0</strong></p>

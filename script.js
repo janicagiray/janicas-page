@@ -221,6 +221,7 @@ painting.src = currentPainting.image;
 
 const frame = document.querySelector("#frame");
 const canvas = document.querySelector("#reveal");
+const paints = document.querySelector("#paints");
 const context = canvas.getContext("2d");
 const pauseTime = 1000;  // Wait a moment first (1000 = 1 second).
 // Then take this long to show the painting: 7 seconds, unless it has its own time.
@@ -280,6 +281,7 @@ function finishEnding() {
   context.clearRect(0, 0, canvas.width, canvas.height);
   context.drawImage(painting, 0, 0, canvas.width, canvas.height);
   frame.classList.add("glowing");
+  paints.classList.add("ended"); // Swap the paints for the replay button.
   showMessage(currentPainting.endingMessage);
 }
 
@@ -288,7 +290,17 @@ function clearEnding() {
   cancelAnimationFrame(nextFrame);
   context.clearRect(0, 0, canvas.width, canvas.height);
   frame.classList.remove("glowing");
+  paints.classList.remove("ended");
 }
+
+// Go back to our own painting, then watch the ending again.
+function replayEnding() {
+  clearEnding();
+  showMessage(currentPainting.finishedMessage);
+  startEnding();
+}
+
+document.querySelector("#replay").addEventListener("click", replayEnding);
 
 // Wipe the picture clean. Setting a style to "" removes it.
 function startOver() {
