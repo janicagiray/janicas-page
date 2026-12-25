@@ -99,8 +99,15 @@ nav a[aria-current="page"] {
 
 /* Two columns: the picture on the left, the label and paints on the right */
 main {
+  /* Every page saves the same space for its picture: the size of
+     La Grande Jatte, which is 932 wide and 632 tall with its frame.
+     --room is the biggest size that fits in the window, after leaving
+     space for the title, the panel on the right and the margins.
+     On big screens we go halfway between that and 900px. */
+  --room: max(300px, min(100vw - 328px, (100vh - 151px) * 932 / 632));
+  --column: min(var(--room), (var(--room) + 900px) / 2);
   display: grid;
-  grid-template-columns: auto 228px;
+  grid-template-columns: var(--column) 228px;
   gap: 36px;
 }
 
@@ -108,20 +115,18 @@ main {
 #frame {
   position: relative;
   box-sizing: border-box;
+  /* Sit in the middle of the space for the picture */
+  place-self: center;
   /* The size of the picture plus its frame, on the picture's own grid.
      The picture is 900 wide and the frame adds 16 on each side: 932. */
   --edge: 16;
   --outer-width: 932;
   --outer-height: 632;
-  --full: 900px;
-  /* The height of everything above and below the picture */
-  --space: 151px;
   --frame-image: url("images/frame.webp");
-  /* --room is the biggest size that fits in the window, after leaving
-     space for the title, the panel on the right and the margins.
-     On big screens we go halfway between that and --full. */
-  --room: max(300px, min(100vw - 328px, (100vh - var(--space)) * var(--outer-width) / var(--outer-height)));
-  --width: min(var(--room), (var(--room) + var(--full)) / 2);
+  /* Every picture is as tall as La Grande Jatte. In small windows, narrower
+     pictures can grow to 440px tall, which still fits beside the panel. */
+  --height: max(var(--column) * 632 / 932, 440px);
+  --width: min(var(--column), var(--height) * var(--outer-width) / var(--outer-height));
   width: var(--width);
   /* An invisible border saves space for the frame image */
   border: calc(var(--width) * var(--edge) / var(--outer-width)) solid transparent;
@@ -135,16 +140,12 @@ main {
   --edge: 18.67;
   --outer-width: 597.33;
   --outer-height: 737.33;
-  --full: 494px;
-  /* The links need two rows above a narrow picture */
-  --space: 169px;
   --frame-image: url("images/frame-tall.webp");
 }
 
 /* A squarer picture, 760 wide and 600 tall, has its own frame too */
 #frame.medium {
   --outer-width: 792;
-  --full: 765px;
   --frame-image: url("images/frame-medium.webp");
 }
 
@@ -177,6 +178,8 @@ main {
   flex-direction: column;
   justify-content: space-between;
   gap: 16px;
+  /* Shorter labels take up as much room as longer ones, so every page lines up */
+  min-height: 562px;
 }
 
 /* The wall label */
@@ -437,6 +440,10 @@ main {
   #frame {
     /* The whole window, minus the space at the sides */
     --width: calc(100vw - 32px);
+  }
+
+  #side {
+    min-height: 0;
   }
 
   /* Keep the paints close to the picture, and the label at the end */
