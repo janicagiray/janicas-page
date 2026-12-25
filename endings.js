@@ -69,15 +69,16 @@ if (document.body.dataset.painting === "great-wave") {
 
 function makeInksEnding() {
   // The printer rubs the back of the paper with a round pad called a baren.
-  // This is its path: back and forth, in four rows from top to bottom.
+  // This is its path: back and forth, in three rows from top to bottom.
   const rubs = [];
-  for (let row = 0; row < 4; row++) {
+  const rows = 3;
+  for (let row = 0; row < rows; row++) {
     for (let step = 0; step <= 40; step++) {
       const across = row % 2 === 0 ? step / 40 : 1 - step / 40;
-      rubs.push({ x: across * canvas.width, y: (row + 0.5) * canvas.height / 4 });
+      rubs.push({ x: across * canvas.width, y: (row + 0.5) * canvas.height / rows });
     }
   }
-  const rubSize = 230;
+  const rubSize = 290;
   const paperStrength = 0.65; // 0 is see-through, and 1 hides our painting.
   const paperTime = 0.08;                             // First, a thin sheet of paper.
   const inkTime = (0.9 - paperTime) / inkLayers.length; // Then each ink gets a turn.
@@ -132,6 +133,7 @@ function makeInksEnding() {
 function drawBaren(place) {
   context.save();
   context.translate(place.x, place.y);
+  context.scale(1.3, 1.3); // Change this to make the baren bigger or smaller.
   context.shadowColor = "rgb(60 40 10 / 0.45)";
   context.shadowBlur = 24;
   context.shadowOffsetY = 10;
